@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sitio Web Fitform</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: una sola columna de lectura, bloques por tema, recorrido de la página como lista vertical */
+:root {
+  --bg: #F5F2EE; --surface: #FFFFFF; --fg: #1A2232; --muted: #57534e;
+  --line: #D1CDC7; --accent: #244D4D; --accent-soft: #E3ECEA;
+  --display: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0B0F15; --surface: #151A25; --fg: #EBE8E4; --muted: #BDB7AF;
+  --line: #2F353B; --accent: #7FB5B0; --accent-soft: #1B2E30; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0B0F15; --surface: #151A25; --fg: #EBE8E4; --muted: #BDB7AF;
+  --line: #2F353B; --accent: #7FB5B0; --accent-soft: #1B2E30; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--body); }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 48px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 48px; }
+h1, h2 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); }
+h2 { font-size: 1.35rem; }
+p { margin: 0; max-width: 65ch; }
+.eyebrow { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+header { display: grid; gap: 12px; }
+.lead { font-size: 1.1rem; color: var(--muted); }
+section { display: grid; gap: 16px; }
+.muted { color: var(--muted); }
+
+.route { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); display: grid; gap: 0; }
+.route li { position: relative; padding: 10px 0 10px 22px; display: grid; gap: 2px; }
+.route li::before { content: ""; position: absolute; left: -6px; top: 18px; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line); }
+.route li.bs::before { background: var(--accent); border-color: var(--accent); }
+.route b { font-weight: 600; }
+.route span { color: var(--muted); font-size: .94rem; }
+.legend { font-size: .85rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 6px; align-content: start; }
+.svc h3 { margin: 0; font-family: var(--display); font-size: 1rem; }
+.svc p { font-size: .94rem; color: var(--muted); }
+
+.note { background: var(--accent-soft); border-radius: 10px; padding: 18px 20px; display: grid; gap: 8px; }
+.note ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+footer { font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+code { font-size: .9em; }
+</style>
+</head>
+<body style="margin:0">
+
+<main class="wrap">
+  <header>
+    <div class="eyebrow">fitform.mx</div>
+    <h1>Cómo funciona el sitio web de Fitform</h1>
+    <p class="lead">Un resumen corto, sin tecnicismos, de qué hace la página, cómo está organizada y de qué servicios depende.</p>
+  </header>
+
+  <section>
+    <h2>Qué es</h2>
+    <p>Es la página web pública del estudio. Presenta el concepto y a los coaches, y permite reservar clases, comprar paquetes o membresías, revisar las propias reservas y comprar en la tienda, todo sin salir del sitio.</p>
+    <p>La parte de reservas y pagos <b>no la maneja la página</b>: la maneja BSport, el sistema de gestión del estudio, que se muestra dentro del sitio como una "ventana" integrada. Por eso los precios, los horarios y las clases se cambian desde BSport, no desde el código.</p>
+  </section>
+
+  <section>
+    <h2>El recorrido de la página</h2>
+    <p class="muted">La página de inicio es un solo scroll, en este orden. El menú lleva directo a cada parte.</p>
+    <ol class="route">
+      <li><b>Portada</b><span>Imagen principal y botón "Reservar".</span></li>
+      <li><b>Concepto</b><span>Qué es Fitform.</span></li>
+      <li><b>Equipo</b><span>Los coaches, con una página aparte que muestra a cada uno.</span></li>
+      <li class="bs"><b>Precios</b><span>Paquetes de clases para comprar.</span></li>
+      <li class="bs"><b>Membresías</b><span>Planes recurrentes.</span></li>
+      <li class="bs"><b>Clases</b><span>El calendario para reservar.</span></li>
+      <li class="bs"><b>Mis reservas</b><span>El perfil del cliente, con su cuenta de BSport.</span></li>
+      <li class="bs"><b>Tienda</b><span>Productos.</span></li>
+      <li><b>Preguntas frecuentes</b><span>Dudas comunes.</span></li>
+      <li><b>Contacto</b><span>Correo, teléfono, WhatsApp y mapa. En el pie están el Aviso de Privacidad y los Términos.</span></li>
+    </ol>
+    <div class="legend"><i></i> Funciona con BSport</div>
+  </section>
+
+  <section>
+    <h2>De qué servicios depende</h2>
+    <div class="services">
+      <div class="svc"><h3>BSport</h3><p>Reservas, pagos, paquetes, membresías, tienda e inicio de sesión de los clientes.</p></div>
+      <div class="svc"><h3>Vercel</h3><p>El servicio donde está publicada la página. Cada cambio aprobado se publica desde ahí.</p></div>
+      <div class="svc"><h3>GitHub</h3><p>Donde se guarda el código y su historial de cambios.</p></div>
+      <div class="svc"><h3>TikTok</h3><p>Mide qué hacen las visitas (ver precios, empezar una compra, contactar) para las campañas de publicidad.</p></div>
+      <div class="svc"><h3>Dominio</h3><p>La dirección fitform.mx, que apunta a la página publicada en Vercel.</p></div>
+      <div class="svc"><h3>Google Tag Manager</h3><p>Administra las etiquetas de medición de la página.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Qué se cambia desde dónde</h2>
+    <div class="note">
+      <ul>
+        <li><b>Precios, paquetes, membresías, horarios y productos:</b> desde BSport. Se ven en la página al instante, sin tocar el código.</li>
+        <li><b>Textos, fotos, coaches, preguntas frecuentes y páginas legales:</b> están en el código. Para cambiarlos hay que pedírselo al equipo de desarrollo.</li>
+        <li><b>Campañas y medición:</b> desde TikTok Ads y Google Tag Manager.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>Sitio web de Fitform · fitform.mx · noviembre de 2026.</footer>
+</main>
+
+</body>
+</html>
